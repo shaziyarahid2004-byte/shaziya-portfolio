@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skyline Escapes — UX Case Study | Shaziya S A</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .cs-hero {
+      padding: 6rem 0 4rem;
+      background: radial-gradient(circle at 80% 20%, rgba(14, 165, 233, 0.25), transparent 55%),
+                  radial-gradient(circle at 15% 80%, rgba(37, 99, 235, 0.2), transparent 50%);
+    }
+    .cs-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.05);
+      font-size: 0.88rem;
+      margin-bottom: 2rem;
+    }
+    .cs-back:hover { background: rgba(14, 165, 233, 0.2); border-color: #38bdf8; }
+    .cs-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+    .cs-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+    .cs-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+    .cs-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+    .cs-card h3 { font-size: 1.1rem; color: #38bdf8; margin-bottom: 0.75rem; font-family: 'Poppins', sans-serif; }
+    .cs-card h4 { font-size: 0.98rem; color: #fff; margin: 0.85rem 0 0.35rem; font-family: 'Poppins', sans-serif; }
+    .cs-card p, .cs-card li { color: #cbd5e1; font-size: 0.9rem; line-height: 1.6; }
+    .cs-card ul { padding-left: 1.1rem; }
+    .cs-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 0.88rem; }
+    .cs-table th, .cs-table td {
+      padding: 0.85rem 1rem;
+      min-width: 145px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      text-align: left;
+      vertical-align: top;
+      color: #cbd5e1;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+    .cs-table th { color: #38bdf8; font-weight: 600; background: rgba(14, 165, 233, 0.08); }
+    .flow-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+    .flow-node {
+      padding: 0.65rem 1.1rem;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #e0f2fe;
+    }
+    .flow-node.start { background: #16a34a; border-color: #22c55e; color: #fff; }
+    .flow-node.end { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    .flow-arrow { color: #38bdf8; font-weight: 700; }
+    .ia-tree { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .ia-branch {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+    .ia-branch strong { display: block; color: #38bdf8; margin-bottom: 0.6rem; font-size: 0.92rem; }
+    .ia-branch span {
+      display: block;
+      padding: 0.35rem 0.6rem;
+      margin-bottom: 0.4rem;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.05);
+      font-size: 0.8rem;
+      color: #e2e8f0;
+    }
+    .empathy-quads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .empathy-q {
+      padding: 1.25rem;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .empathy-q strong { color: #38bdf8; display: block; margin-bottom: 0.5rem; }
+    .mindmap-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .mind-node {
+      background: rgba(14, 165, 233, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 16px;
+      padding: 1.1rem;
+    }
+    .mind-node strong { color: #38bdf8; display: block; margin-bottom: 0.5rem; }
+    .persona-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .persona-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 2px solid #38bdf8;
+      flex-shrink: 0;
+    }
+    .empathy-header {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    .empathy-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 2px solid #38bdf8;
+    }
+    @media (max-width: 900px) {
+      .cs-grid-2, .cs-grid-3, .cs-grid-4, .ia-tree, .empathy-quads, .mindmap-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">SHAZIYA <span>SA</span></a>
+      <nav class="nav-links">
+        <a href="index.html#home">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#work">Work</a>
+        <a href="index.html#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="cs-hero">
+      <div class="container">
+        <a href="index.html#skyline" class="cs-back">&larr; Back to Portfolio</a>
+        <div class="pill-tab">PROJECT 02 | WEBSITE &amp; UX CASE STUDY</div>
+        <h1 class="display-title" style="margin-top: 1rem;">SKYLINE ESCAPES</h1>
+        <p class="hero-sub" style="max-width: 68ch; margin: 1rem 0 2rem;">
+          End-to-end UX research, strategy, and responsive web design for an international &amp; domestic travel booking platform built around transparent pricing, curated itineraries, and stress-free trip planning.
+        </p>
+        <div class="hero-actions">
+          <a href="https://www.figma.com/proto/1caohISZ0qcK9jluMFXmm3/Untitled?node-id=4-2&t=FWX46zKCEb6Y47PB-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=4%3A2&show-proto-sidebar=1" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open Live Figma Prototype &nearr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 Problem, Impact, Solution -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">01 / Overview</span>
+          <h2 class="display-h2">PROBLEM, IMPACT &amp; SOLUTION</h2>
+        </div>
+        <div class="cs-grid-3">
+          <div class="cs-card">
+            <h3>01. The Problem</h3>
+            <p>Travelers often abandon booking websites due to hidden taxes/fees, overwhelming multi-tab itineraries, unverified hotel listings, and confusing multi-step checkout flows.</p>
+          </div>
+          <div class="cs-card">
+            <h3>02. User Impact</h3>
+            <p>Planning a 5-day international trip takes hours of cross-checking flights, stays, and reviews—leading to decision fatigue, mistrust in pricing, and drop-offs.</p>
+          </div>
+          <div class="cs-card">
+            <h3>03. The Solution</h3>
+            <p>Skyline Escapes unifies curated destination packages, upfront all-inclusive pricing, a simple 3-step booking flow, verified traveler reviews, and 24/7 global support.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Primary & Secondary Research -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">02 / Discovery</span>
+          <h2 class="display-h2">PRIMARY &amp; SECONDARY RESEARCH</h2>
+        </div>
+        <div class="cs-grid-2">
+          <div class="cs-card">
+            <h3>Primary Research (User &amp; Stakeholder Survey)</h3>
+            <h4>Key Questions Explored:</h4>
+            <ul>
+              <li>What makes you hesitate before clicking "Book Now" on a travel website?</li>
+              <li>Do you prefer pre-curated packages or building flights &amp; hotels separately?</li>
+              <li>How important are transparent pricing and verified stay ratings?</li>
+              <li>What is your biggest frustration when planning a multi-day international trip?</li>
+            </ul>
+            <h4>Key Findings:</h4>
+            <ul>
+              <li><strong>78%</strong> abandon bookings when surprise fees appear at the final step.</li>
+              <li><strong>65%</strong> want a clear day-wise overview with upfront total package cost.</li>
+              <li><strong>82%</strong> rely on verified traveler reviews and real destination photos before booking.</li>
+            </ul>
+          </div>
+
+          <div class="cs-card">
+            <h3>Secondary Research (Competitor Benchmarking)</h3>
+            <div class="table-wrap"><table class="cs-table">
+              <thead>
+                <tr>
+                  <th>Criteria</th>
+                  <th>MakeMyTrip</th>
+                  <th>Airbnb / Expedia</th>
+                  <th>Skyline Escapes Goal</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Visual Clutter</td>
+                  <td>High (banner overload)</td>
+                  <td>Medium</td>
+                  <td>Clean, calm visual hierarchy</td>
+                </tr>
+                <tr>
+                  <td>Price Transparency</td>
+                  <td>Taxes added late</td>
+                  <td>Service fee at checkout</td>
+                  <td>Upfront package price badge</td>
+                </tr>
+                <tr>
+                  <td>Trip Flow</td>
+                  <td>Complex multi-tab</td>
+                  <td>Separate stay &amp; flight</td>
+                  <td>3-step guided journey</td>
+                </tr>
+                <tr>
+                  <td>Support</td>
+                  <td>Chatbot-heavy</td>
+                  <td>Ticket-based</td>
+                  <td>24/7 Global Support highlight</td>
+                </tr>
+              </tbody>
+            </table></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Empathy Map & User Personas -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">03 / Empathize</span>
+          <h2 class="display-h2">EMPATHY MAP &amp; USER PERSONAS</h2>
+        </div>
+        <div class="cs-card" style="margin-bottom: 1.5rem;">
+          <div class="empathy-header">
+            <img src="assets/uiux/skyline-escapes/persona-riya.jpg" alt="Traveler Avatar 1" class="empathy-avatar" />
+            <img src="assets/uiux/skyline-escapes/persona-arjun.jpg" alt="Traveler Avatar 2" class="empathy-avatar" />
+            <h3 style="margin-bottom: 0;">Empathy Map — Frequent &amp; First-Time International Travelers</h3>
+          </div>
+          <div class="empathy-quads">
+            <div class="empathy-q">
+              <strong>Says</strong>
+              <ul>
+                <li>"I just want to know the exact total cost without hidden charges."</li>
+                <li>"Show me a ready 5-day plan so I don't waste my weekend researching."</li>
+                <li>"Are these hotels actually verified and safe?"</li>
+              </ul>
+            </div>
+            <div class="empathy-q">
+              <strong>Thinks</strong>
+              <ul>
+                <li>"What if flights and hotel check-in times don't line up?"</li>
+                <li>"I hope I'm not overpaying compared to other sites."</li>
+                <li>"Will someone help me if my flight gets delayed abroad?"</li>
+              </ul>
+            </div>
+            <div class="empathy-q">
+              <strong>Does</strong>
+              <ul>
+                <li>Opens 6–8 browser tabs to compare prices and reviews.</li>
+                <li>Saves destination photos on Instagram before searching packages.</li>
+                <li>Abandons cart if the checkout form feels too long.</li>
+              </ul>
+            </div>
+            <div class="empathy-q">
+              <strong>Feels</strong>
+              <ul>
+                <li>Excited about exploring new places, yet anxious about logistics.</li>
+                <li>Overwhelmed by cluttered travel portals.</li>
+                <li>Relieved when pricing and support are clear upfront.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="cs-grid-2">
+          <div class="cs-card">
+            <div class="persona-header">
+              <img src="assets/uiux/skyline-escapes/persona-riya.jpg" alt="Riya Nair — User Persona" class="persona-avatar" />
+              <div>
+                <h3 style="margin-bottom: 0.2rem;">Riya Nair, 27 yrs — Kochi</h3>
+                <p style="font-size: 0.82rem; color: #38bdf8;">Marketing Lead &bull; Frequent Traveler</p>
+              </div>
+            </div>
+            <p><strong>Bio:</strong> Busy working professional who wants effortless 5-day international getaways with friends without spending weeks coordinating flights and stays.</p>
+            <h4>Goals</h4>
+            <ul>
+              <li>Book curated destination packages with transparent pricing in under 10 minutes.</li>
+              <li>View verified hotel ratings and real travel gallery inspiration.</li>
+            </ul>
+            <h4>Pain Points</h4>
+            <ul>
+              <li>Hidden convenience fees revealed only at payment.</li>
+              <li>Cluttered interfaces with too many popups and ads.</li>
+            </ul>
+          </div>
+
+          <div class="cs-card">
+            <div class="persona-header">
+              <img src="assets/uiux/skyline-escapes/persona-arjun.jpg" alt="Arjun Menon — User Persona" class="persona-avatar" />
+              <div>
+                <h3 style="margin-bottom: 0.2rem;">Arjun Menon, 34 yrs — Bengaluru</h3>
+                <p style="font-size: 0.82rem; color: #38bdf8;">Software Architect &bull; Family Traveler</p>
+              </div>
+            </div>
+            <p><strong>Bio:</strong> Family traveler planning annual vacations to destinations like Switzerland and Japan with a focus on comfort, timing, and reliability.</p>
+            <h4>Goals</h4>
+            <ul>
+              <li>Customize itinerary pace and confirm flights + stays in one place.</li>
+              <li>Access reliable 24/7 support during international travel.</li>
+            </ul>
+            <h4>Pain Points</h4>
+            <ul>
+              <li>Unclear cancellation policies and slow customer support.</li>
+              <li>Difficulty comparing package value across destinations.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 POV & Problem Statement -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">04 / Define</span>
+          <h2 class="display-h2">POINT OF VIEW (POV) &amp; PROBLEM STATEMENT</h2>
+        </div>
+        <div class="cs-grid-2">
+          <div class="cs-card">
+            <h3>Point of View (POV)</h3>
+            <ul>
+              <li><strong>For Busy Professionals:</strong> Need curated, transparent travel packages because they lack time to coordinate flights, stays, and local transfers separately.</li>
+              <li><strong>For Family Planners:</strong> Need verified accommodations and 24/7 support because travel disruptions with family create high stress.</li>
+              <li><strong>For Visual Explorers:</strong> Need inspiring destination galleries paired with instant pricing so inspiration turns smoothly into action.</li>
+            </ul>
+          </div>
+          <div class="cs-card">
+            <h3>Problem Statement</h3>
+            <p><strong>User:</strong> Time-conscious leisure and family travelers.</p>
+            <p><strong>Need:</strong> A trustworthy, clutter-free travel platform offering curated packages, transparent pricing, and verified stays.</p>
+            <p><strong>Insight:</strong> Existing booking portals overwhelm users with fragmented tabs and hidden fees, causing high booking abandonment.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Brainstorming & SCAMPER -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">05 / Ideate</span>
+          <h2 class="display-h2">BRAINSTORMING &amp; SCAMPER</h2>
+        </div>
+        <div class="cs-grid-2">
+          <div class="cs-card">
+            <h3>Brainstorming (Ideas &amp; Trade-offs)</h3>
+            <div class="table-wrap"><table class="cs-table">
+              <thead>
+                <tr><th>Idea</th><th>Consideration</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Upfront Price Pill on Destination Cards</td><td>Requires accurate real-time base package pricing</td></tr>
+                <tr><td>3-Step "How It Works" Visual Guide</td><td>Must stay concise so users don't scroll past</td></tr>
+                <tr><td>Travel Gallery &amp; Memories Bento Grid</td><td>Needs high-res curated imagery for fast loading</td></tr>
+                <tr><td>Instant Newsletter &amp; Deal Signup</td><td>Keep to single email input to maximize conversion</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+
+          <div class="cs-card">
+            <h3>SCAMPER Technique</h3>
+            <div class="table-wrap"><table class="cs-table">
+              <tbody>
+                <tr><th>Substitute</th><td>Replace dense text tables with visual destination cards featuring price, duration &amp; 4.9★ rating.</td></tr>
+                <tr><th>Combine</th><td>Combine Flights + Verified Stays + Custom Itineraries into one transparent package.</td></tr>
+                <tr><th>Adapt</th><td>Adopt editorial photography grids for the Travel Gallery to spark wanderlust.</td></tr>
+                <tr><th>Modify</th><td>Highlight "Best Price Guarantee" &amp; "24/7 Support" as core trust pillars.</td></tr>
+                <tr><th>Eliminate</th><td>Remove confusing multi-step filter popups from the homepage flow.</td></tr>
+                <tr><th>Rearrange</th><td>Place "Why Travel With Us" and "How It Works" directly before destination cards to build trust early.</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 Storyboard & Mind Mapping -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">06 / Storyboard &amp; Mind Map</span>
+          <h2 class="display-h2">STORYBOARD &amp; MIND MAPPING</h2>
+        </div>
+        <div class="cs-card" style="margin-bottom: 1.5rem;">
+          <h3>User Storyboard — Booking a 5-Day Kyoto Escape</h3>
+          <div class="cs-grid-4">
+            <div class="empathy-q"><strong>1. Discovery</strong><p>Riya lands on Skyline Escapes' calm blue hero ("Time to Travel") and feels zero clutter.</p></div>
+            <div class="empathy-q"><strong>2. Trust Building</strong><p>She sees 24/7 Global Support, Best Price Guarantee, and Verified Stays.</p></div>
+            <div class="empathy-q"><strong>3. Exploration</strong><p>She compares Kyoto ($1,250, 5D/4N, 4.9★) and Santorini ($1,650) at a glance.</p></div>
+            <div class="empathy-q"><strong>4. Confirmation</strong><p>She clicks "Book Now", customizes dates, and subscribes for future travel drops.</p></div>
+          </div>
+        </div>
+
+        <div class="cs-card">
+          <h3>Mind Mapping — Skyline Escapes Ecosystem</h3>
+          <div class="mindmap-grid">
+            <div class="mind-node"><strong>Destinations</strong><p>Santorini, Kyoto, Maldives, Interlaken, Regional Hubs</p></div>
+            <div class="mind-node"><strong>Trust Pillars</strong><p>24/7 Global Support, Best Price Guarantee, Verified Stays</p></div>
+            <div class="mind-node"><strong>Experience</strong><p>3-Step Flow, Travel Gallery, Traveler Testimonials</p></div>
+            <div class="mind-node"><strong>Conversion</strong><p>Upfront Pricing, Book Now CTAs, Newsletter Deals</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 Information Architecture & User Flow -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">07 / Structure</span>
+          <h2 class="display-h2">INFORMATION ARCHITECTURE &amp; USER FLOW</h2>
+        </div>
+        <div class="cs-card" style="margin-bottom: 1.5rem;">
+          <h3>Information Architecture (Sitemap)</h3>
+          <div class="ia-tree">
+            <div class="ia-branch"><strong>Home</strong><span>Hero ("Time to Travel")</span><span>Our Philosophy</span><span>Why Travel With Us</span></div>
+            <div class="ia-branch"><strong>About Us</strong><span>Brand Story</span><span>Verified Partners</span><span>24/7 Support</span></div>
+            <div class="ia-branch"><strong>Packages</strong><span>Popular Destinations</span><span>Pricing &amp; Duration</span><span>Book Now Flow</span></div>
+            <div class="ia-branch"><strong>Gallery</strong><span>Travel Memories</span><span>Traveler Reviews</span><span>Newsletter Signup</span></div>
+            <div class="ia-branch"><strong>Contact &amp; Legal</strong><span>Support Center</span><span>FAQs &amp; Advisory</span><span>Privacy &amp; Terms</span></div>
+          </div>
+        </div>
+
+        <div class="cs-card">
+          <h3>User Flow — Destination Package Booking</h3>
+          <div class="flow-strip">
+            <span class="flow-node start">Start</span><span class="flow-arrow">&rarr;</span>
+            <span class="flow-node">Home Hero</span><span class="flow-arrow">&rarr;</span>
+            <span class="flow-node">Why Us &amp; How It Works</span><span class="flow-arrow">&rarr;</span>
+            <span class="flow-node">Pick Destination Card</span><span class="flow-arrow">&rarr;</span>
+            <span class="flow-node">Review Price &amp; Rating</span><span class="flow-arrow">&rarr;</span>
+            <span class="flow-node">Customize Dates</span><span class="flow-arrow">&rarr;</span>
+            <span class="flow-node end">Confirm Booking</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 Paper Wireframes -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">08 / Wireframing</span>
+          <h2 class="display-h2">LOW-FIDELITY PAPER WIREFRAMES</h2>
+        </div>
+        <div class="works-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+          <article class="work-card" data-img="assets/uiux/skyline-escapes/wireframe-sketch-01.jpg" data-title="Paper Wireframe 01 — Home, About Us & Why Travel" data-desc="Hand-drawn low-fidelity sketches for Home Page, About Us, Why Travel With Us & How It Works.">
+            <div class="work-thumb"><img src="assets/uiux/skyline-escapes/wireframe-sketch-01.jpg" alt="Skyline Wireframe 1" loading="lazy" /><span class="zoom-hint">View</span></div>
+            <div class="work-body"><span class="work-cat">Paper Sketch</span><h3>01. Home, About &amp; How It Works</h3></div>
+          </article>
+          <article class="work-card" data-img="assets/uiux/skyline-escapes/wireframe-sketch-02.jpg" data-title="Paper Wireframe 02 — Packages, Gallery, Feedback & Footer" data-desc="Hand-drawn low-fidelity sketches for Packages, Gallery, Feedback, Contact & Footer, and Sign Up Page.">
+            <div class="work-thumb"><img src="assets/uiux/skyline-escapes/wireframe-sketch-02.jpg" alt="Skyline Wireframe 2" loading="lazy" /><span class="zoom-hint">View</span></div>
+            <div class="work-body"><span class="work-cat">Paper Sketch</span><h3>02. Packages, Gallery, Feedback &amp; Sign Up</h3></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 Final UI Screens -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">09 / Final UI</span>
+          <h2 class="display-h2">HIGH-FIDELITY WEBSITE SCREENS</h2>
+        </div>
+        <div class="works-grid">
+          <article class="work-card" data-img="assets/uiux/skyline-escapes/01-hero.png" data-title="Skyline Escapes — Hero" data-desc="Time to Travel hero with custom airplane illustration and clean navigation.">
+            <div class="work-thumb"><img src="assets/uiux/skyline-escapes/01-hero.png" alt="Skyline Escapes Hero" loading="lazy" /><span class="zoom-hint">View</span></div>
+            <div class="work-body"><h3>01. Hero Section</h3></div>
+          </article>
+          <article class="work-card" data-img="assets/uiux/skyline-escapes/02-philosophy.jpg" data-title="Our Philosophy" data-desc="Brand mission statement overlaid on translucent aviation graphic.">
+            <div class="work-thumb"><img src="assets/uiux/skyline-escapes/02-philosophy.jpg" alt="Our Philosophy" loading="lazy" /><span class="zoom-hint">View</span></div>
+            <div class="work-body"><h3>02. Our Philosophy</h3></div>
+          </article>
+          <article class="work-card" data-img="assets/uiux/skyline-escapes/03-why-travel.png" data-title="Why Travel With Us" data-desc="4 trust cards and 3-step How It Works flow.">
+            <div class="work-thumb"><img src="assets/uiux/skyline-escapes/03-why-travel.png" alt="Why Travel With Us" loading="lazy" /><span class="zoom-hint">View</span></div>
+            <div class="work-body"><h3>03. Why Us &amp; How It Works</h3></div>
+          </article>
+          <article class="work-card" data-img="assets/uiux/skyline-escapes/04-destinations.jpg" data-title="Popular Destinations" data-desc="Santorini, Kyoto, Maldives & Interlaken cards with upfront pricing.">
+            <div class="work-thumb"><img src="assets/uiux/skyline-escapes/04-destinations.jpg" alt="Popular Destinations" loading="lazy" /><span class="zoom-hint">View</span></div>
+            <div class="work-body"><h3>04. Popular Destinations</h3></div>
+          </article>
+          <article class="work-card" data-img="assets/uiux/skyline-escapes/05-gallery.jpg" data-title="Travel Gallery" data-desc="Asymmetric travel memories photo grid.">
+            <div class="work-thumb"><img src="assets/uiux/skyline-escapes/05-gallery.jpg" alt="Travel Gallery" loading="lazy" /><span class="zoom-hint">View</span></div>
+            <div class="work-body"><h3>05. Travel Gallery</h3></div>
+          </article>
+          <article class="work-card" data-img="assets/uiux/skyline-escapes/06-testimonials.jpg" data-title="Traveler Reviews" data-desc="Verified 5-star traveler testimonials.">
+            <div class="work-thumb"><img src="assets/uiux/skyline-escapes/06-testimonials.jpg" alt="Testimonials" loading="lazy" /><span class="zoom-hint">View</span></div>
+            <div class="work-body"><h3>06. Traveler Testimonials</h3></div>
+          </article>
+          <article class="work-card" data-img="assets/uiux/skyline-escapes/07-newsletter.jpg" data-title="Newsletter Signup" data-desc="Ready for your next adventures email capture banner.">
+            <div class="work-thumb"><img src="assets/uiux/skyline-escapes/07-newsletter.jpg" alt="Newsletter" loading="lazy" /><span class="zoom-hint">View</span></div>
+            <div class="work-body"><h3>07. Newsletter Banner</h3></div>
+          </article>
+          <article class="work-card" data-img="assets/uiux/skyline-escapes/08-footer.png" data-title="Footer" data-desc="Structured multi-column navigation footer.">
+            <div class="work-thumb"><img src="assets/uiux/skyline-escapes/08-footer.png" alt="Footer" loading="lazy" /><span class="zoom-hint">View</span></div>
+            <div class="work-body"><h3>08. Footer</h3></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Preview">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption">
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

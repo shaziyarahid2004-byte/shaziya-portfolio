@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Application App — UX Case Study | Shaziya S A</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .cs-hero {
+      padding: 6.5rem 0 4rem;
+      background: linear-gradient(180deg, #12161A 0%, #1A1F26 100%);
+    }
+    .cs-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.05);
+      font-size: 0.88rem;
+      margin-bottom: 2rem;
+    }
+    .cs-back:hover { background: rgba(129, 140, 248, 0.18); border-color: #a5b4fc; }
+    .cs-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+    .cs-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+    .cs-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+    .cs-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .cs-card h3 { font-size: 1.1rem; color: #a5b4fc; margin-bottom: 0.75rem; font-family: 'Poppins', sans-serif; }
+    .cs-card h4 { font-size: 0.98rem; color: #fff; margin: 0.85rem 0 0.35rem; font-family: 'Poppins', sans-serif; }
+    .cs-card p, .cs-card li { color: #cbd5e1; font-size: 0.9rem; line-height: 1.65; }
+    .cs-card ul { padding-left: 1.1rem; }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .meta-box {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 1rem 1.2rem;
+    }
+    .meta-box span {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #a5b4fc;
+      margin-bottom: 0.35rem;
+      font-weight: 600;
+    }
+    .meta-box strong { font-size: 0.92rem; color: #f8fafc; font-weight: 500; }
+    .flow-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+    .flow-node {
+      padding: 0.65rem 1.1rem;
+      border-radius: 999px;
+      background: rgba(129, 140, 248, 0.14);
+      border: 1px solid rgba(165, 180, 252, 0.32);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: #e0e7ff;
+    }
+    .flow-node.start { background: #4f46e5; border-color: #6366f1; color: #fff; }
+    .flow-node.end { background: #0f766e; border-color: #2dd4bf; color: #fff; }
+    .flow-arrow { color: #a5b4fc; font-weight: 700; }
+    .ia-tree { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .ia-branch {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+    .ia-branch strong { display: block; color: #a5b4fc; margin-bottom: 0.6rem; font-size: 0.92rem; }
+    .ia-branch span {
+      display: block;
+      padding: 0.35rem 0.6rem;
+      margin-bottom: 0.4rem;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.05);
+      font-size: 0.8rem;
+      color: #e2e8f0;
+    }
+    .empathy-quads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .empathy-q {
+      padding: 1.25rem;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.09);
+    }
+    .empathy-q strong { color: #a5b4fc; display: block; margin-bottom: 0.5rem; }
+    .persona-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .persona-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+    .empathy-header {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    .empathy-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+    }
+    .proto-embed-card {
+      margin-top: 1.25rem;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: #0d1117;
+    }
+    .proto-embed-card iframe {
+      width: 100%;
+      height: 620px;
+      border: 0;
+      display: block;
+    }
+    @media (max-width: 900px) {
+      .cs-grid-2, .cs-grid-3, .cs-grid-4, .ia-tree, .empathy-quads, .meta-grid {
+        grid-template-columns: 1fr;
+      }
+      .proto-embed-card iframe {
+        height: 460px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">SHAZIYA <span>SA</span></a>
+      <nav class="nav-links">
+        <a href="index.html#home">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#work">Work</a>
+        <a href="index.html#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="cs-hero">
+      <div class="container">
+        <a href="index.html#job-app" class="cs-back">&larr; Back to Portfolio</a>
+        <div class="pill-tab">PROJECT 03 | MOBILE APP &amp; UX CASE STUDY</div>
+        <h1 class="display-title" style="margin-top: 1rem;">JOB APPLICATION APP</h1>
+        <p class="hero-sub" style="max-width: 68ch; margin: 1rem 0 2rem;">
+          A streamlined mobile job discovery and application experience designed in Figma to eliminate multi-page form fatigue, simplify role filtering, and guide candidates smoothly from onboarding to confirmation.
+        </p>
+        <div class="hero-actions">
+          <a href="https://www.figma.com/proto/NF7ELyLVxoIWKWLr1B4rJ8/job-app?node-id=2-2&t=WPFf99uR50QRgPbM-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2%3A106" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open Live Figma Prototype &nearr;</a>
+        </div>
+
+        <div class="meta-grid">
+          <div class="meta-box"><span>My Role</span><strong>UI/UX Designer (End-to-End)</strong></div>
+          <div class="meta-box"><span>Deliverables</span><strong>IA, User Flow, Mobile UI, Prototype</strong></div>
+          <div class="meta-box"><span>Tools</span><strong>Figma, Auto-Layout, Interactive Flows</strong></div>
+          <div class="meta-box"><span>Timeline</span><strong>2 Weeks (2026)</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 Problem Statement & Goals -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">01 / Problem &amp; Goals</span>
+          <h2 class="display-h2">PROBLEM STATEMENT &amp; DESIGN GOALS</h2>
+        </div>
+        <div class="cs-grid-3">
+          <div class="cs-card">
+            <h3>Discovery &amp; Filter Friction</h3>
+            <p>Job seekers on mobile often face crowded feeds where role categories, work mode, and salary expectations are buried, forcing repetitive scrolling and slow multi-step filter modals.</p>
+          </div>
+          <div class="cs-card">
+            <h3>Application Form Fatigue</h3>
+            <p>Long mobile forms, keyboards covering primary submit buttons, and confusing back/close exits cause high drop-off right before submission.</p>
+          </div>
+          <div class="cs-card">
+            <h3>Design Goals</h3>
+            <ul>
+              <li>One-tap category chips (All, UI/UX Design, Frontend, Research).</li>
+              <li>Clear Job Details hierarchy with direct Apply CTA.</li>
+              <li>Fast, keyboard-safe application submission &amp; instant confirmation loop.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 User Persona & Empathy Map -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">02 / Empathize</span>
+          <h2 class="display-h2">USER PERSONA &amp; EMPATHY MAP</h2>
+        </div>
+        <div class="cs-grid-2">
+          <div class="cs-card">
+            <div class="persona-header">
+              <img src="assets/uiux/job-app/persona-shreya.jpg" alt="Shreya M — User Persona" class="persona-avatar" />
+              <div>
+                <h3 style="margin-bottom: 0.2rem;">Shreya M, 24 yrs — Kochi</h3>
+                <p style="font-size: 0.82rem; color: #a5b4fc;">Junior UI/UX Designer &bull; Active Mobile Job Seeker</p>
+              </div>
+            </div>
+            <p><strong>Bio:</strong> Shreya is an entry-level UI/UX designer applying to product, design, and front-end roles from her phone between portfolio updates and freelance projects.</p>
+            <h4>Motivations &amp; Goals</h4>
+            <ul>
+              <li>Quickly filter relevant UI/UX Design, Frontend, and Research openings without wading through unrelated listings.</li>
+              <li>Review role expectations clearly and submit applications in under 60 seconds using pre-filled profile details.</li>
+            </ul>
+            <h4>Pain Points</h4>
+            <ul>
+              <li>On-screen keyboards overlapping form fields and submit buttons on mobile.</li>
+              <li>Dead-end confirmation screens or broken back buttons that lose scroll context.</li>
+            </ul>
+          </div>
+
+          <div class="cs-card">
+            <div class="empathy-header">
+              <img src="assets/uiux/job-app/persona-shreya.jpg" alt="Shreya M Avatar" class="empathy-avatar" />
+              <h3 style="margin-bottom: 0;">Empathy Map — Shreya M</h3>
+            </div>
+            <div class="empathy-quads">
+              <div class="empathy-q">
+                <strong>Says</strong>
+                <ul>
+                  <li>"Just show me UI/UX and Frontend roles first."</li>
+                  <li>"I want to apply cleanly from my phone without re-typing my name every time."</li>
+                </ul>
+              </div>
+              <div class="empathy-q">
+                <strong>Thinks</strong>
+                <ul>
+                  <li>"Did my application actually go through?"</li>
+                  <li>"If I tap back, will I lose the jobs I was browsing?"</li>
+                </ul>
+              </div>
+              <div class="empathy-q">
+                <strong>Does</strong>
+                <ul>
+                  <li>Taps category chips right on the Home screen.</li>
+                  <li>Uses auto-filled profile info to submit quickly, then returns to Explore Jobs.</li>
+                </ul>
+              </div>
+              <div class="empathy-q">
+                <strong>Feels</strong>
+                <ul>
+                  <li>Frustrated by slow portals and hidden buttons behind keyboards.</li>
+                  <li>Confident when the "Application Sent!" state confirms submission clearly.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Information Architecture & User Flow -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">03 / Structure</span>
+          <h2 class="display-h2">INFORMATION ARCHITECTURE &amp; USER FLOW</h2>
+        </div>
+        <div class="cs-card" style="margin-bottom: 1.5rem;">
+          <h3>Information Architecture &amp; Bottom Navigation</h3>
+          <div class="ia-tree">
+            <div class="ia-branch"><strong>Home (Explore)</strong><span>Welcome / Auth Entry</span><span>Search &amp; Filter Chips</span><span>All / UI/UX Design / Frontend / Research</span></div>
+            <div class="ia-branch"><strong>Job Flow</strong><span>Role Cards Feed</span><span>Job Details Overview</span><span>Submit Application Form</span><span>Application Sent! &rarr; Explore</span></div>
+            <div class="ia-branch"><strong>Saved &amp; Applied</strong><span>Saved Roles Tab</span><span>Applied Status Tab</span><span>Quick Return to Explore</span></div>
+            <div class="ia-branch"><strong>Profile</strong><span>Candidate Summary (Shreya M)</span><span>Auto-Fill Resume Data</span><span>Account &amp; Preferences</span></div>
+          </div>
+        </div>
+
+        <div class="cs-card">
+          <h3>Primary User Flow — Discovery to Application Sent</h3>
+          <div class="flow-strip">
+            <span class="flow-node start">Welcome / Auth</span><span class="flow-arrow">&rarr;</span>
+            <span class="flow-node">Home</span><span class="flow-arrow">&rarr;</span>
+            <span class="flow-node">Filter Chips (All, UI/UX Design, Frontend, Research)</span><span class="flow-arrow">&rarr;</span>
+            <span class="flow-node">Job Details</span><span class="flow-arrow">&rarr;</span>
+            <span class="flow-node">Submit Application</span><span class="flow-arrow">&rarr;</span>
+            <span class="flow-node end">Application Sent!</span><span class="flow-arrow">&rarr;</span>
+            <span class="flow-node">Back to Explore Jobs</span>
+          </div>
+          <p style="margin-top: 1rem; font-size: 0.86rem; color: #94a3b8;">
+            <strong>Persistent Bottom Navigation:</strong> Home &bull; Saved &bull; Applied &bull; Profile
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Key UI & Prototyping Decisions -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">04 / Craft &amp; Prototype</span>
+          <h2 class="display-h2">KEY UI &amp; PROTOTYPING DECISIONS</h2>
+        </div>
+        <div class="cs-grid-2">
+          <div class="cs-card">
+            <h3>1. Filterable Role Cards</h3>
+            <p>Interactive filter chips (<strong>All</strong>, <strong>UI/UX Design</strong>, <strong>Frontend</strong>, <strong>Research</strong>) sit directly above the job feed so users can switch disciplines in one tap without opening a separate filter sheet.</p>
+          </div>
+          <div class="cs-card">
+            <h3>2. Keyboard Overlay Handling</h3>
+            <p>Structured mobile form spacing and sticky CTA placement ensure the on-screen keyboard never obscures input fields or the <strong>Submit Application</strong> button during interactive testing.</p>
+          </div>
+          <div class="cs-card">
+            <h3>3. Auto-Filled Demo Application States</h3>
+            <p>Pre-populated candidate details (<strong>Shreya M</strong>) demonstrate realistic one-tap form completion in the prototype, reducing friction during stakeholder walkthroughs.</p>
+          </div>
+          <div class="cs-card">
+            <h3>4. Back &amp; Close Navigation Fixes</h3>
+            <p>Audited every transition across Job Details, Application Form, and <strong>Application Sent!</strong> so Back and Close actions reliably return users to <strong>Explore Jobs</strong> without dead-end frames.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Paper Wireframes -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">05 / Wireframing</span>
+          <h2 class="display-h2">LOW-FIDELITY PAPER WIREFRAMES</h2>
+        </div>
+        <div class="works-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+          <article class="work-card" data-img="assets/uiux/job-app/wireframe-sketch-01.jpg" data-title="Paper Wireframe 01 — Welcome & Login" data-desc="Hand-drawn low-fidelity wireframe for the Welcome onboarding screen and Login Page.">
+            <div class="work-thumb" style="background: #f5f5f5;"><img src="assets/uiux/job-app/wireframe-sketch-01.jpg" alt="Job App Wireframe 1" loading="lazy" style="object-fit: contain;" /><span class="zoom-hint">View</span></div>
+            <div class="work-body"><span class="work-cat">Paper Sketch</span><h3>01. Welcome &amp; Login Page</h3></div>
+          </article>
+          <article class="work-card" data-img="assets/uiux/job-app/wireframe-sketch-02.jpg" data-title="Paper Wireframe 02 — Create Account" data-desc="Hand-drawn low-fidelity wireframe for the Create Account registration flow.">
+            <div class="work-thumb" style="background: #f5f5f5;"><img src="assets/uiux/job-app/wireframe-sketch-02.jpg" alt="Job App Wireframe 2" loading="lazy" style="object-fit: contain;" /><span class="zoom-hint">View</span></div>
+            <div class="work-body"><span class="work-cat">Paper Sketch</span><h3>02. Create Account</h3></div>
+          </article>
+          <article class="work-card" data-img="assets/uiux/job-app/wireframe-sketch-03.jpg" data-title="Paper Wireframe 03 — Home, Job Details & Submit Form" data-desc="Explore feed with filter chips, bottom nav (Home, Saved, Applied, Profile), tabbed Job Details & Submit Application.">
+            <div class="work-thumb" style="background: #f5f5f5;"><img src="assets/uiux/job-app/wireframe-sketch-03.jpg" alt="Job App Wireframe 3" loading="lazy" style="object-fit: contain;" /><span class="zoom-hint">View</span></div>
+            <div class="work-body"><span class="work-cat">Paper Sketch</span><h3>03. Explore, Job Details &amp; Submit Flow</h3></div>
+          </article>
+          <article class="work-card" data-img="assets/uiux/job-app/wireframe-sketch-04.jpg" data-title="Paper Wireframe 04 — Application Sent & Profile" data-desc="Hand-drawn wireframe for Application Sent! confirmation and Candidate Profile screen.">
+            <div class="work-thumb" style="background: #f5f5f5;"><img src="assets/uiux/job-app/wireframe-sketch-04.jpg" alt="Job App Wireframe 4" loading="lazy" style="object-fit: contain;" /><span class="zoom-hint">View</span></div>
+            <div class="work-body"><span class="work-cat">Paper Sketch</span><h3>04. Application Sent! &amp; Profile</h3></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 Final UI Screens -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">06 / Final UI</span>
+          <h2 class="display-h2">HIGH-FIDELITY MOBILE SCREENS (01–10)</h2>
+        </div>
+        <div class="works-grid" style="grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 1.25rem;">
+          <div class="phone-frame" data-img="assets/uiux/job-app/01-welcome.jpg" data-title="01. Welcome" data-desc="Discover your Dream job here — Login or Register.">
+            <div class="phone-notch"></div>
+            <img src="assets/uiux/job-app/01-welcome.jpg" alt="01 Welcome" loading="lazy" />
+            <div class="phone-step"><strong>01. Welcome</strong>Discover &amp; Auth</div>
+          </div>
+          <div class="phone-frame" data-img="assets/uiux/job-app/02-login.jpg" data-title="02. Login" data-desc="Sign in with email, password, or social providers.">
+            <div class="phone-notch"></div>
+            <img src="assets/uiux/job-app/02-login.jpg" alt="02 Login" loading="lazy" />
+            <div class="phone-step"><strong>02. Auth</strong>Login Here</div>
+          </div>
+          <div class="phone-frame" data-img="assets/uiux/job-app/03-create-account.jpg" data-title="03. Create Account" data-desc="Sign up with full name, email &amp; password.">
+            <div class="phone-notch"></div>
+            <img src="assets/uiux/job-app/03-create-account.jpg" alt="03 Create Account" loading="lazy" />
+            <div class="phone-step"><strong>03. Auth</strong>Create Account</div>
+          </div>
+          <div class="phone-frame" data-img="assets/uiux/job-app/04-home-explore.jpg" data-title="04. Home — Explore Jobs" data-desc="Search, category filter chips, Featured Opportunity &amp; Recommended roles.">
+            <div class="phone-notch"></div>
+            <img src="assets/uiux/job-app/04-home-explore.jpg" alt="04 Home Explore" loading="lazy" />
+            <div class="phone-step"><strong>04. Home</strong>Explore &amp; Filter</div>
+          </div>
+          <div class="phone-frame" data-img="assets/uiux/job-app/05-job-details-description.png" data-title="05. Job Details — Description" data-desc="Role overview, perks &amp; Apply Now CTA.">
+            <div class="phone-notch"></div>
+            <img src="assets/uiux/job-app/05-job-details-description.png" alt="05 Job Details Description" loading="lazy" />
+            <div class="phone-step"><strong>05. Details</strong>Description</div>
+          </div>
+          <div class="phone-frame" data-img="assets/uiux/job-app/06-job-details-requirements.png" data-title="06. Job Details — Requirements" data-desc="Skills, Figma mastery &amp; experience checklist.">
+            <div class="phone-notch"></div>
+            <img src="assets/uiux/job-app/06-job-details-requirements.png" alt="06 Job Details Requirements" loading="lazy" />
+            <div class="phone-step"><strong>06. Details</strong>Requirements</div>
+          </div>
+          <div class="phone-frame" data-img="assets/uiux/job-app/07-job-details-company.png" data-title="07. Job Details — Company" data-desc="Company bio, team size &amp; location.">
+            <div class="phone-notch"></div>
+            <img src="assets/uiux/job-app/07-job-details-company.png" alt="07 Job Details Company" loading="lazy" />
+            <div class="phone-step"><strong>07. Details</strong>Company Info</div>
+          </div>
+          <div class="phone-frame" data-img="assets/uiux/job-app/08-submit-application.png" data-title="08. Submit Application" data-desc="Role summary, portfolio/Figma link, resume &amp; quick note.">
+            <div class="phone-notch"></div>
+            <img src="assets/uiux/job-app/08-submit-application.png" alt="08 Submit Application" loading="lazy" />
+            <div class="phone-step"><strong>08. Apply</strong>Submit Form</div>
+          </div>
+          <div class="phone-frame" data-img="assets/uiux/job-app/09-application-sent.jpg" data-title="09. Application Sent!" data-desc="Confirmation state with Track Application &amp; Back to Explore Jobs.">
+            <div class="phone-notch"></div>
+            <img src="assets/uiux/job-app/09-application-sent.jpg" alt="09 Application Sent" loading="lazy" />
+            <div class="phone-step"><strong>09. Success</strong>Application Sent!</div>
+          </div>
+          <div class="phone-frame" data-img="assets/uiux/job-app/10-profile.jpg" data-title="10. Candidate Profile" data-desc="Candidate card, Resume/CV, Preferred Location &amp; Profile Strength.">
+            <div class="phone-notch"></div>
+            <img src="assets/uiux/job-app/10-profile.jpg" alt="10 Profile" loading="lazy" />
+            <div class="phone-step"><strong>10. Profile</strong>Candidate Hub</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 Outcome & Next Steps -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">07 / Reflection</span>
+          <h2 class="display-h2">OUTCOME &amp; NEXT STEPS</h2>
+        </div>
+        <div class="cs-grid-2">
+          <div class="cs-card">
+            <h3>What Works in the Current Prototype</h3>
+            <ul>
+              <li>Complete end-to-end happy path from <strong>Welcome / Auth</strong> through <strong>Filter Chips</strong>, <strong>Job Details</strong>, and <strong>Submit Application</strong>.</li>
+              <li>Clear <strong>Application Sent!</strong> confirmation state with a clean <strong>Back to Explore Jobs</strong> loop.</li>
+              <li>Consistent bottom navigation bar (<strong>Home</strong>, <strong>Saved</strong>, <strong>Applied</strong>, <strong>Profile</strong>) and repaired back/close transitions.</li>
+            </ul>
+          </div>
+          <div class="cs-card">
+            <h3>Planned Refinements</h3>
+            <ul>
+              <li>Design dedicated empty and populated states for the <strong>Saved</strong> and <strong>Applied</strong> tabs.</li>
+              <li>Add real-time inline form validation and resume upload progress states.</li>
+              <li>Run moderated usability testing with 5+ early-career job seekers to measure task completion time.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Preview">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption">
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
